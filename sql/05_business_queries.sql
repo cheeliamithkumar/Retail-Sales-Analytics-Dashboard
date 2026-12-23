@@ -1,3 +1,5 @@
+USE retail_sales_db;
+
 SELECT
     ROUND(SUM(CAST(sales AS DECIMAL(10,2))),2) AS total_sales
 FROM staging_orders;

@@ -56,7 +56,7 @@ The dashboard provides an interactive analysis of retail sales performance using
 - Built normalized tables.
 
 ### 4. Power BI Development
-- Imported the cleaned dataset.
+- Loaded the Superstore CSV directly into Power BI.
 - Used Power Query for transformations.
 - Created DAX measures.
 - Built an interactive dashboard.
@@ -79,22 +79,27 @@ The dashboard provides an interactive analysis of retail sales performance using
 ```text
 Retail-Sales-Analytics-Dashboard/
 │
-├── Dashboard/
+├── dashboard/
 │   └── Retail_Sales_Analytics_Dashboard.pbix
 │
-├── Dataset/
-│   └── Sample-Superstore.csv
+├── dataset/
+│   └── Sample - Superstore.csv
 │
-├── SQL/
-│   ├── 01_database_setup.sql
-│   ├── 02_table_creation.sql
-│   ├── 03_data_import.sql
-│   ├── 04_business_queries.sql
-│   └── 05_advanced_queries.sql
+├── sql/
+│   ├── 01_create_database.sql
+│   ├── 02_create_tables.sql
+│   ├── 03_import_data.sql
+│   ├── 04_basic_queries.sql
+│   ├── 05_business_queries.sql
+│   └── 06_advanced_queries.sql
 │
-├── Screenshots/
-│   └── dashboard.png
+├── screenshot/
+│   ├── dashboard.png
+│   ├── database_schema.png
+│   ├── power_query.png
+│   └── sql_queries.png
 │
+├── LICENSE.MD
 └── README.md
 ```
 
@@ -142,7 +147,7 @@ Retail-Sales-Analytics-Dashboard/
 B.Tech – Artificial Intelligence & Machine Learning
 
 - LinkedIn: *(https://www.linkedin.com/in/cheeli-amith-kumar-355804240/)*
-- GitHub: *(https://github.com/amithkumar12)*
+- GitHub: *(https://github.com/cheeliamithkumar)*
 
 ---
 

@@ -1,3 +1,5 @@
+USE retail_sales_db;
+
 /*
 ============================================
 Data Import Process
@@ -21,7 +23,7 @@ Data Import Process
 SELECT COUNT(*) FROM staging_orders;
 
 Expected Rows:
-9989
+9994
 
 ============================================
 Populate Customers Table
@@ -43,6 +45,9 @@ FROM staging_orders;
 ============================================
 Populate Products Table
 ============================================
+
+32 product IDs in the source file have more than one product name.
+product_id is the primary key, so MAX(product_name) keeps one name per ID.
 */
 
 INSERT INTO products (
@@ -58,3 +63,46 @@ SELECT
     MAX(sub_category)
 FROM staging_orders
 GROUP BY product_id;
+
+/*
+============================================
+Populate Orders Table
+============================================
+*/
+
+INSERT INTO orders
+(
+    order_id,
+    order_date,
+    ship_date,
+    ship_mode,
+    customer_id,
+    product_id,
+    country,
+    city,
+    state,
+    postal_code,
+    region,
+    sales,
+    quantity,
+    discount,
+    profit
+)
+
+SELECT
+    order_id,
+    STR_TO_DATE(order_date,'%m/%d/%Y'),
+    STR_TO_DATE(ship_date,'%m/%d/%Y'),
+    ship_mode,
+    customer_id,
+    product_id,
+    country,
+    city,
+    state,
+    postal_code,
+    region,
+    CAST(sales AS DECIMAL(10,2)),
+    CAST(quantity AS UNSIGNED),
+    CAST(discount AS DECIMAL(4,2)),
+    CAST(profit AS DECIMAL(10,2))
+FROM staging_orders;

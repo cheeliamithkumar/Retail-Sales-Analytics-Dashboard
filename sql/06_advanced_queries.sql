@@ -1,3 +1,5 @@
+USE retail_sales_db;
+
 SELECT
     DATE_FORMAT(STR_TO_DATE(order_date,'%m/%d/%Y'),'%Y-%m') AS month,
     ROUND(SUM(CAST(sales AS DECIMAL(10,2))),2) AS total_sales
